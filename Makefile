@@ -26,16 +26,8 @@ all: $(EXEC)
 
 $(EXEC) $(TEST): $(LIB)
 
-# A test that hangs is a failed test, SIGTERM may not get through to it
 check: $(TEST)
-	@for t in $(TEST); do						\
-		if timeout -s KILL 30 ./$$t; then			\
-			echo "PASS: $$t";				\
-		else							\
-			echo "FAIL: $$t";				\
-			exit 1;						\
-		fi;							\
-	done
+	@./test/check.sh $(TEST)
 
 $(LIB): $(LIBOBJS)
 	$(AR) $(ARFLAGS) $@ $(LIBOBJS)
