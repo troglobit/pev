@@ -76,6 +76,9 @@ int main(void)
 	assert(pev_timer_set_cb_del(id, del_cb) == 0);
 	assert(pev_timer_del(id) == 0);
 	assert(deleted == 1);
+	errno = 0;
+	assert(pev_timer_del(id) == -1 && errno == ENOENT);
+	assert(deleted == 1);
 
 	assert(pev_timer_add(200 * MSEC, 0, finish_cb, NULL) >= 0);
 	assert(pev_run() == 0);
