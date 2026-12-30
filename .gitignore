@@ -2,7 +2,11 @@
 *.o
 demo
 example
-timer-test
+test/timer
+test/periodic
+test/churn
+test/sock
+test/signal
 libpev.a
 .gdb_history
 GPATH

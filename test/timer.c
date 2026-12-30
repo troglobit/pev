@@ -2,7 +2,7 @@
 
 #include <assert.h>
 #include <limits.h>
-#include "pev.h"
+#include "../pev.h"
 
 #define LONG_DELAY INT64_C(6000000000)	/* 100 min, > INT_MAX usec */
 

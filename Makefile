@@ -11,7 +11,7 @@ RM    	 = rm -f
 INSTALL  = install
 
 EXEC   	 = demo example
-TEST     = timer-test
+TEST     = test/timer test/periodic test/churn test/sock test/signal
 
 LIB    	 = libpev.a
 CFLAGS  += -W -Wall -Wextra -Wno-unused-parameter
@@ -26,8 +26,16 @@ all: $(EXEC)
 
 $(EXEC) $(TEST): $(LIB)
 
+# A test that hangs is a failed test, SIGTERM may not get through to it
 check: $(TEST)
-	./$(TEST)
+	@for t in $(TEST); do						\
+		if timeout -s KILL 30 ./$$t; then			\
+			echo "PASS: $$t";				\
+		else							\
+			echo "FAIL: $$t";				\
+			exit 1;						\
+		fi;							\
+	done
 
 $(LIB): $(LIBOBJS)
 	$(AR) $(ARFLAGS) $@ $(LIBOBJS)
