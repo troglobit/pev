@@ -1,4 +1,4 @@
-VERSION	 = 2.0
+VERSION	 = 2.1
 NAME     = pev
 PKG      = $(NAME)-$(VERSION)
 ARCHIVE	 = $(PKG).tar.gz

@@ -4,10 +4,11 @@ Change Log
 All relevant changes to the project are documented in this file.
 
 
-[UNRELEASED][]
---------------
+[v2.1][] - 2027-01-01
+---------------------
 
-**News:** breaking ABI change, timer timeouts and periods are now 64-bit.
+> [!IMPORTANT]
+> Breaking ABI change, timer timeouts and periods are now 64-bit.
 
 ### Changes
   * Timer timeout and period arguments, and the return value of
@@ -15,7 +16,7 @@ All relevant changes to the project are documented in this file.
     35 minutes (`INT_MAX` microseconds) no longer overflow.  Found
     and fixed by omrzk, mcjoin issue #42
   * Add tests for timers, sockets and signals in `test/`, run them
-    with `make check`
+    with `make check`.  Results are reported in TAP
 
 ### Fixes
   * Fix program hanging forever after deleting many timers or sockets
@@ -24,6 +25,13 @@ All relevant changes to the project are documented in this file.
     per turn.  With some 64k deletes pending the program waited for
     itself, and no signal could wake it.  The internal pipe is now
     also non-blocking.  Reported by Ionavel, mrouted GHSA-jq8r-7468-f74c
+  * Fix `pev_sig_del()` and `pev_sig_set_cb_del()`, they looked up the
+    signal number where the id was given, so both failed unless the two
+    happened to be the same.  Deleting now also restores the default
+    action of the signal, and the signal can be added again at once
+  * Fix deleting the same timer, socket or signal twice in one turn of
+    the event loop, the destructor callback ran both times.  The second
+    delete now fails with `ENOENT`
   * Fix `pev_sock_add()`, it never set close-on-exec or non-blocking
     on the descriptor, despite what the API says.  Callbacks that read
     until there is no more data must now expect `EAGAIN`
@@ -164,7 +172,8 @@ Initial release.
 Support for periodic timers, signals, and sockets/descriptors.
 
 
-[UNRELEASED]: https://github.com/troglobit/pev/compare/v2.0...HEAD
+[UNRELEASED]: https://github.com/troglobit/pev/compare/v2.1...HEAD
+[v2.1]: https://github.com/troglobit/pev/compare/v2.0...v2.1
 [v2.0]: https://github.com/troglobit/pev/compare/v1.8...v2.0
 [v1.8]: https://github.com/troglobit/pev/compare/v1.7...v1.8
 [v1.7]: https://github.com/troglobit/pev/compare/v1.6...v1.7
