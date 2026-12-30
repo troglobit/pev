@@ -14,7 +14,19 @@ All relevant changes to the project are documented in this file.
     `pev_timer_get()`, are now `int64_t`.  Deadlines longer than
     35 minutes (`INT_MAX` microseconds) no longer overflow.  Found
     and fixed by omrzk, mcjoin issue #42
-  * Add timer test, `make check`
+  * Add tests for timers, sockets and signals in `test/`, run them
+    with `make check`
+
+### Fixes
+  * Fix program hanging forever after deleting many timers or sockets
+    without returning to the event loop.  Each delete wrote a wake-up
+    byte to the internal pipe, which was blocking and is read one byte
+    per turn.  With some 64k deletes pending the program waited for
+    itself, and no signal could wake it.  The internal pipe is now
+    also non-blocking.  Reported by Ionavel, mrouted GHSA-jq8r-7468-f74c
+  * Fix `pev_sock_add()`, it never set close-on-exec or non-blocking
+    on the descriptor, despite what the API says.  Callbacks that read
+    until there is no more data must now expect `EAGAIN`
 
 
 [v2.0][] - 2024-10-20
