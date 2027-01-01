@@ -35,6 +35,11 @@ All relevant changes to the project are documented in this file.
   * Fix `pev_sock_add()`, it never set close-on-exec or non-blocking
     on the descriptor, despite what the API says.  Callbacks that read
     until there is no more data must now expect `EAGAIN`
+  * Fix timers stopping for good in a rare case.  A timer expiry that
+    landed exactly on a whole second was stored unnormalized, and if
+    the clock then read exactly that second when the next timer was
+    armed, `setitimer()` failed and no timer fired again.  Found and
+    fixed by Dave Seddon in mcd
 
 
 [v2.0][] - 2024-10-20
