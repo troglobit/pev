@@ -14,6 +14,12 @@ Heads-up, breaking changes in these versions!
   * v1.3 changes timer resolution from 1 second to 1 microsecond
   * v1.5 changes timer API to add support for one-shot timers
   * v2.0 timer callbacks now get `id` as first argument, not timeout
+  * v2.1 timer timeout and period are `int64_t`, so is the return value
+    of `pev_timer_get()`.  Rebuild everything that uses the library and
+    print the value with `PRId64`, not `%d`
+  * v2.1 `pev_sock_add()` sets the descriptor non-blocking, as the API
+    always said it did.  A callback that reads until there is no more
+    data must expect `EAGAIN`
 
 See [ChangeLog](ChangeLog.md) for details.
 
@@ -101,6 +107,11 @@ Example:
     ...
     make uninstall prefix=/usr/local
 
+The tests in `test/` cover timers, sockets and signals.  They report
+their results in [TAP][] format:
+
+    make check
+
 
 History and Background
 ----------------------
@@ -121,6 +132,7 @@ Take care!
  /Joachim :-)
 
 [1]:               https://stackoverflow.com/questions/2328127/select-able-timers/6800676#6800676
+[TAP]:             https://testanything.org/
 [SMCRoute]:        https://github.com/troglobit/SMCRoute
 [GitHub issues]:   https://github.com/troglobit/pev/issues
 [pull requests]:   https://github.com/troglobit/pev/pulls
