@@ -17,10 +17,10 @@ for t in "$@"; do
 	num=$((num + 1))
 
 	# The exit status takes fd 3 past sed, which has the test's output
-	rc=$({
+	{ rc=$({
 		(exec 2>&1; timeout -s KILL "$tmo" "./$t"; echo $? >&3) \
 			| sed 's/^/# /' >&4
-	} 3>&1) 4>&1
+	} 3>&1); } 4>&1
 
 	case $rc in
 		0)
